@@ -1,6 +1,6 @@
 source = "https://github.com/briar-systems/mide-ext-mach"
-tag    = "v0.4.1"
-commit = "4d956474abe43bafe887f42d9fe9e296e85189e7"
-hash   = "sha256:76759febea487e4c03c0185306cc0058dfd6107eb6dedf200ade55118055f7be"
+tag    = "v0.5.0"
+commit = "86e066fc9df30437a7792b7a99be3e29f8f8a491"
+hash   = "sha256:28431883a249b9d93a4f62362f643fd019ad1e292e3abda74d3e55766682b692"
 mide   = "0.7.0"
 runs   = ["mach"]
