@@ -1,7 +1,6 @@
 source = "https://github.com/briar-systems/mide-ext-hex"
-tag    = "v0.2.0"
-commit = "081c78de68ecdff187252e0f5f91a24ada9396fe"
-hash   = "sha256:2b550f7b08ee2db47a10a2056f180964923fcf3d42dd42b7b7e8aaad377249eb"
-mide   = "0.3.0"
-api    = "1.1"
+tag    = "v0.3.0"
+commit = "4ea570cb591ab678494a4a6bc3ccb8348f28f036"
+hash   = "sha256:267fa05b1acf57601a8aafd6457932792e2973c70a3408a6de43531254ae5d18"
+mide   = "0.12.0"
 runs   = []
