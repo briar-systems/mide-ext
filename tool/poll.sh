@@ -57,11 +57,12 @@ settle() {
 
 # approve CI on a branch's pull request, wait for it, and merge
 # ---
-# $1: the branch
+# $1: the branch, checked out as it was pushed
 # $2: 1 to run CI again when its last run failed, as for a pull request taken up again
 # ret: 0 when it merged, else 1, having said why
 land() {
-    head=$(gh pr view "$1" --json headRefOid --jq .headRefOid)
+    # the commit here, as the pull request goes on naming the one before for a while after a push
+    head=$(git rev-parse HEAD)
     id=$(ci_run "$1" "$head")
     [ -n "$id" ] || { echo "no CI run showed on $1"; return 1; }
 
@@ -78,7 +79,7 @@ land() {
     fi
 
     settle "$id" || return 1
-    gh pr merge "$1" --squash --delete-branch > /dev/null 2>&1 || { echo "$1 could not be merged"; return 1; }
+    gh pr merge "$1" --squash --delete-branch --match-head-commit "$head" > /dev/null 2>&1 || { echo "$1 could not be merged"; return 1; }
 }
 
 for file in index/*/*.toml; do
