@@ -43,7 +43,7 @@ tool/check.sh main     the entries changed since main, each a later release than
 tool/scope.sh main     whether the change since main may merge with no person reading it
 ```
 
-`check.sh` needs `mide` 0.12.0 or later on the PATH, and git. It compiles each program with `mide ext compile`, against the `mide.*` that release gives, and refuses one that uses what an extension is held from, such as `std.file`.
+`check.sh` needs `mide` 0.15.0 or later on the PATH, and git. It compiles each program with `mide ext compile`, against the `mide.*` that release gives, and refuses one that uses what an extension is held from, such as `std.file`.
 
 CI runs `check.sh` from the main branch's copy over a pull request's files, which it only reads. Nothing of a source is run: `mide ext compile` compiles a program and does not start it. Each extension's own repository runs it in the editor.
 
